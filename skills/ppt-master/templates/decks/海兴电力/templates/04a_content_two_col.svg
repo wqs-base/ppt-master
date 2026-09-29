@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"
+  data-pptx-master="hx_light" data-pptx-master-name="HEXING Light"
+  data-pptx-layout="content_two_col" data-pptx-layout-name="Two Column Content">
+  <defs>
+    <linearGradient id="two-col-title-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0D66AA"/>
+      <stop offset="1" stop-color="#41B382"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="hx-light-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="two-col-title-bar" x="68" y="118" width="280" height="10" fill="#CDE8FF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="two-col-header-logo" x="1024" y="24" width="225" height="71"
+    href="../images/logo-horizontal.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="two-col-footer-rule" x1="57" y1="663.5" x2="1223" y2="663.5"
+    stroke="#595959" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="two-col-left-panel" x="61" y="188" width="600" height="448" rx="12"
+    fill="#F7FAFD" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="two-col-left-accent" x="61" y="188" width="6" height="448" rx="3" fill="#0D66AA"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="two-col-right-panel" x="681" y="188" width="538" height="448" rx="12"
+    fill="#F7FAFD" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="two-col-right-accent" x="681" y="188" width="6" height="448" rx="3" fill="#41B382"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="two-col-title-slot" data-pptx-placeholder="title" data-pptx-bounds="68 52 620 76">
+    <text id="two-col-title-carrier" data-pptx-carrier="true" x="68" y="112"
+      fill="url(#two-col-title-fill)" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="two-col-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="68 136 700 44">
+    <text id="two-col-subtitle-carrier" data-pptx-carrier="true" x="68" y="168"
+      fill="#595959" font-size="24">{{SUBTITLE}}</text>
+  </g>
+  <g id="two-col-left-slot" data-pptx-placeholder="object" data-pptx-idx="2"
+    data-pptx-bounds="87 212 552 400">
+    <text id="two-col-left-carrier" data-pptx-carrier="true" x="87" y="248"
+      fill="#595959" font-size="18">{{CONTENT_AREA}}</text>
+  </g>
+  <g id="two-col-right-slot" data-pptx-placeholder="object" data-pptx-idx="3"
+    data-pptx-bounds="707 212 490 400">
+    <text id="two-col-right-carrier" data-pptx-carrier="true" x="707" y="248"
+      fill="#595959" font-size="18">{{CONTENT_AREA_RIGHT}}</text>
+  </g>
+  <g id="two-col-page-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="4"
+    data-pptx-bounds="1143 664 80 28">
+    <text id="two-col-page-number-carrier" data-pptx-carrier="true" x="1223" y="686"
+      text-anchor="end" fill="#595959" font-family="Arial, sans-serif"
+      font-size="14">{{PAGE_NUM}}</text>
+  </g>
+</svg>

@@ -10,5 +10,11 @@
     "canvas_format": "ppt169",
     "page_count": 5,
     "primary_color": "#004098"
+  },
+  "海兴电力": {
+    "summary": "海兴电力内部汇报与成果展示，用于应届生试用期中期汇报、部门阶段总结与项目进展汇报，帮助受众快速掌握目标、进度、成果与后续计划；采用深蓝加绿色的企业视觉。",
+    "canvas_format": "ppt169",
+    "page_count": 8,
+    "primary_color": "#002060"
   }
 }

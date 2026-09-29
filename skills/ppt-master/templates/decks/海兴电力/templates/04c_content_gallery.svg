@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"
+  data-pptx-master="hx_light" data-pptx-master-name="HEXING Light"
+  data-pptx-layout="content_gallery" data-pptx-layout-name="Image Gallery">
+  <defs>
+    <linearGradient id="gallery-title-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0D66AA"/>
+      <stop offset="1" stop-color="#41B382"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="hx-light-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="gallery-title-bar" x="68" y="118" width="280" height="10" fill="#CDE8FF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="gallery-header-logo" x="1024" y="24" width="225" height="71"
+    href="../images/logo-horizontal.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="gallery-footer-rule" x1="57" y1="663.5" x2="1223" y2="663.5"
+    stroke="#595959" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="gallery-frame-1" x="61" y="196" width="365" height="180" rx="10"
+    fill="#EDF4FA" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="gallery-frame-2" x="450" y="196" width="365" height="180" rx="10"
+    fill="#EDF4FA" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="gallery-frame-3" x="839" y="196" width="365" height="180" rx="10"
+    fill="#EDF4FA" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="gallery-frame-4" x="61" y="426" width="365" height="180" rx="10"
+    fill="#EDF4FA" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="gallery-frame-5" x="450" y="426" width="365" height="180" rx="10"
+    fill="#EDF4FA" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="gallery-frame-6" x="839" y="426" width="365" height="180" rx="10"
+    fill="#EDF4FA" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="gallery-title-slot" data-pptx-placeholder="title" data-pptx-bounds="68 52 620 76">
+    <text id="gallery-title-carrier" data-pptx-carrier="true" x="68" y="112"
+      fill="url(#gallery-title-fill)" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="gallery-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="68 136 700 44">
+    <text id="gallery-subtitle-carrier" data-pptx-carrier="true" x="68" y="168"
+      fill="#595959" font-size="24">{{SUBTITLE}}</text>
+  </g>
+  <g id="gallery-image-1-slot" data-pptx-placeholder="object" data-pptx-idx="2"
+    data-pptx-bounds="61 196 365 180">
+    <text id="gallery-image-1-carrier" data-pptx-carrier="true" x="75" y="224"
+      fill="#8FA8BF" font-size="15">{{GALLERY_IMAGE_1}}</text>
+  </g>
+  <g id="gallery-caption-1-slot" data-pptx-placeholder="body" data-pptx-idx="8"
+    data-pptx-bounds="61 380 365 30">
+    <text id="gallery-caption-1-carrier" data-pptx-carrier="true" x="61" y="404"
+      fill="#595959" font-size="15">{{GALLERY_CAPTION_1}}</text>
+  </g>
+  <g id="gallery-image-2-slot" data-pptx-placeholder="object" data-pptx-idx="3"
+    data-pptx-bounds="450 196 365 180">
+    <text id="gallery-image-2-carrier" data-pptx-carrier="true" x="464" y="224"
+      fill="#8FA8BF" font-size="15">{{GALLERY_IMAGE_2}}</text>
+  </g>
+  <g id="gallery-caption-2-slot" data-pptx-placeholder="body" data-pptx-idx="9"
+    data-pptx-bounds="450 380 365 30">
+    <text id="gallery-caption-2-carrier" data-pptx-carrier="true" x="450" y="404"
+      fill="#595959" font-size="15">{{GALLERY_CAPTION_2}}</text>
+  </g>
+  <g id="gallery-image-3-slot" data-pptx-placeholder="object" data-pptx-idx="4"
+    data-pptx-bounds="839 196 365 180">
+    <text id="gallery-image-3-carrier" data-pptx-carrier="true" x="853" y="224"
+      fill="#8FA8BF" font-size="15">{{GALLERY_IMAGE_3}}</text>
+  </g>
+  <g id="gallery-caption-3-slot" data-pptx-placeholder="body" data-pptx-idx="10"
+    data-pptx-bounds="839 380 365 30">
+    <text id="gallery-caption-3-carrier" data-pptx-carrier="true" x="839" y="404"
+      fill="#595959" font-size="15">{{GALLERY_CAPTION_3}}</text>
+  </g>
+  <g id="gallery-image-4-slot" data-pptx-placeholder="object" data-pptx-idx="5"
+    data-pptx-bounds="61 426 365 180">
+    <text id="gallery-image-4-carrier" data-pptx-carrier="true" x="75" y="454"
+      fill="#8FA8BF" font-size="15">{{GALLERY_IMAGE_4}}</text>
+  </g>
+  <g id="gallery-caption-4-slot" data-pptx-placeholder="body" data-pptx-idx="11"
+    data-pptx-bounds="61 610 365 30">
+    <text id="gallery-caption-4-carrier" data-pptx-carrier="true" x="61" y="634"
+      fill="#595959" font-size="15">{{GALLERY_CAPTION_4}}</text>
+  </g>
+  <g id="gallery-image-5-slot" data-pptx-placeholder="object" data-pptx-idx="6"
+    data-pptx-bounds="450 426 365 180">
+    <text id="gallery-image-5-carrier" data-pptx-carrier="true" x="464" y="454"
+      fill="#8FA8BF" font-size="15">{{GALLERY_IMAGE_5}}</text>
+  </g>
+  <g id="gallery-caption-5-slot" data-pptx-placeholder="body" data-pptx-idx="12"
+    data-pptx-bounds="450 610 365 30">
+    <text id="gallery-caption-5-carrier" data-pptx-carrier="true" x="450" y="634"
+      fill="#595959" font-size="15">{{GALLERY_CAPTION_5}}</text>
+  </g>
+  <g id="gallery-image-6-slot" data-pptx-placeholder="object" data-pptx-idx="7"
+    data-pptx-bounds="839 426 365 180">
+    <text id="gallery-image-6-carrier" data-pptx-carrier="true" x="853" y="454"
+      fill="#8FA8BF" font-size="15">{{GALLERY_IMAGE_6}}</text>
+  </g>
+  <g id="gallery-caption-6-slot" data-pptx-placeholder="body" data-pptx-idx="13"
+    data-pptx-bounds="839 610 365 30">
+    <text id="gallery-caption-6-carrier" data-pptx-carrier="true" x="839" y="634"
+      fill="#595959" font-size="15">{{GALLERY_CAPTION_6}}</text>
+  </g>
+  <g id="gallery-page-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="14"
+    data-pptx-bounds="1143 664 80 28">
+    <text id="gallery-page-number-carrier" data-pptx-carrier="true" x="1223" y="686"
+      text-anchor="end" fill="#595959" font-family="Arial, sans-serif"
+      font-size="14">{{PAGE_NUM}}</text>
+  </g>
+</svg>

@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"
+  data-pptx-master="hx_light" data-pptx-master-name="HEXING Light"
+  data-pptx-layout="chapter" data-pptx-layout-name="Section Header">
+  <defs>
+    <linearGradient id="chapter-band-fill" x1="0" y1="0" x2="0.4" y2="1">
+      <stop offset="0" stop-color="#1F4E79"/>
+      <stop offset="0.55" stop-color="#0D66AA"/>
+      <stop offset="1" stop-color="#41B382"/>
+    </linearGradient>
+    <linearGradient id="chapter-title-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0D66AA"/>
+      <stop offset="1" stop-color="#41B382"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="hx-light-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="chapter-side-band" x="1000" y="150" width="280" height="570" rx="16"
+    fill="url(#chapter-band-fill)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="chapter-title-bar" x="68" y="118" width="280" height="10" fill="#CDE8FF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="chapter-header-logo" x="1024" y="24" width="225" height="71"
+    href="../images/logo-horizontal.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="chapter-footer-rule" x1="57" y1="663.5" x2="1223" y2="663.5"
+    stroke="#595959" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="chapter-title-slot" data-pptx-placeholder="title" data-pptx-bounds="68 52 620 76">
+    <text id="chapter-title-carrier" data-pptx-carrier="true" x="68" y="112"
+      fill="url(#chapter-title-fill)" font-size="48" font-weight="bold">{{CHAPTER_TITLE}}</text>
+  </g>
+  <g id="chapter-description-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="68 136 620 44">
+    <text id="chapter-description-carrier" data-pptx-carrier="true" x="68" y="168"
+      fill="#595959" font-size="24">{{CHAPTER_DESC}}</text>
+  </g>
+  <g id="chapter-number-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="1030 290 220 210">
+    <text id="chapter-number-carrier" data-pptx-carrier="true" x="1140" y="430"
+      text-anchor="middle" fill="#FFFFFF" fill-opacity="0.88"
+      font-family="Arial, sans-serif" font-size="150" font-weight="bold">{{CHAPTER_NUM}}</text>
+  </g>
+  <g id="chapter-page-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="3"
+    data-pptx-bounds="1143 664 80 28">
+    <text id="chapter-page-number-carrier" data-pptx-carrier="true" x="1223" y="686"
+      text-anchor="end" fill="#595959" font-family="Arial, sans-serif"
+      font-size="14">{{PAGE_NUM}}</text>
+  </g>
+</svg>

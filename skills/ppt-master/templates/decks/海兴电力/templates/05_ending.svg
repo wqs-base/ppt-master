@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"
+  data-pptx-master="hx_photo" data-pptx-master-name="HEXING Image"
+  data-pptx-layout="ending" data-pptx-layout-name="Closing">
+  <defs>
+    <linearGradient id="ending-scrim" x1="1" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#00B050" stop-opacity="0.28"/>
+      <stop offset="0.45" stop-color="#0451A2" stop-opacity="0.58"/>
+      <stop offset="1" stop-color="#002060" stop-opacity="0.80"/>
+    </linearGradient>
+    <linearGradient id="ending-stock-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#2DA8FF"/>
+      <stop offset="0.5" stop-color="#71C4FF"/>
+      <stop offset="1" stop-color="#B4E0FF"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="hx-photo-master-background" x="0" y="0" width="1280" height="720" fill="#002060"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <image id="ending-photo" x="0" y="0" width="1280" height="720"
+    href="../images/closing-photo.jpg" preserveAspectRatio="none"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="ending-scrim-layer" x="0" y="0" width="1280" height="720" fill="url(#ending-scrim)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="ending-footer-band" x="0" y="613" width="1280" height="107" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="ending-logo-chip" x="56" y="34" width="196" height="62" rx="10" fill="#FFFFFF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="ending-logo" x="72" y="42" width="164" height="46"
+    href="../images/logo-horizontal.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="ending-stock-pill" x="1055" y="648" width="164" height="32" rx="16"
+    fill="url(#ending-stock-fill)"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+
+  <g id="ending-thanks-slot" data-pptx-placeholder="title" data-pptx-bounds="340 198 600 132">
+    <text id="ending-thanks-carrier" data-pptx-carrier="true" x="640" y="290"
+      text-anchor="middle" fill="#FFFFFF" font-size="96" font-weight="bold">{{THANK_YOU}}</text>
+  </g>
+  <g id="ending-message-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="240 326 800 46">
+    <text id="ending-message-carrier" data-pptx-carrier="true" x="640" y="358"
+      text-anchor="middle" fill="#FFFFFF" fill-opacity="0.92"
+      font-size="24">{{CLOSING_MESSAGE}}</text>
+  </g>
+  <g id="ending-contact-slot" data-pptx-placeholder="footer" data-pptx-idx="2"
+    data-pptx-bounds="78 646 700 34">
+    <text id="ending-contact-carrier" data-pptx-carrier="true" x="78" y="672"
+      fill="#002060" font-size="18">{{CONTACT_INFO}}</text>
+  </g>
+  <g id="ending-stock-slot" data-pptx-placeholder="footer" data-pptx-idx="3"
+    data-pptx-bounds="1063 648 148 32">
+    <text id="ending-stock-carrier" data-pptx-carrier="true" x="1137" y="671"
+      text-anchor="middle" fill="#002060" font-size="18">{{STOCK_CODE}}</text>
+  </g>
+</svg>

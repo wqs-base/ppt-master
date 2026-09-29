@@ -1,0 +1,94 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+  width="1280" height="720" viewBox="0 0 1280 720"
+  font-family="Microsoft YaHei, PingFang SC, Arial, sans-serif"
+  data-pptx-master="hx_light" data-pptx-master-name="HEXING Light"
+  data-pptx-layout="content_cards" data-pptx-layout-name="Numbered Cards">
+  <defs>
+    <linearGradient id="cards-title-fill" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0" stop-color="#0D66AA"/>
+      <stop offset="1" stop-color="#41B382"/>
+    </linearGradient>
+  </defs>
+
+  <rect id="hx-light-master-background" x="0" y="0" width="1280" height="720" fill="#FFFFFF"
+    data-pptx-layer="master" data-pptx-editable="false"/>
+  <rect id="cards-title-bar" x="68" y="118" width="280" height="10" fill="#CDE8FF"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <image id="cards-header-logo" x="1024" y="24" width="225" height="71"
+    href="../images/logo-horizontal.png" preserveAspectRatio="xMidYMid meet"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <line id="cards-footer-rule" x1="57" y1="663.5" x2="1223" y2="663.5"
+    stroke="#595959" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <rect id="cards-card-1" x="61" y="200" width="365" height="420" rx="14"
+    fill="#F7FAFD" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cards-badge-1" cx="106" cy="250" r="26" fill="#0D66AA"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cards-number-1" x="106" y="259" text-anchor="middle" fill="#FFFFFF"
+    font-family="Arial, sans-serif" font-size="22" font-weight="bold"
+    data-pptx-layer="layout" data-pptx-editable="false">01</text>
+  <rect id="cards-card-2" x="450" y="200" width="365" height="420" rx="14"
+    fill="#F7FAFD" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cards-badge-2" cx="495" cy="250" r="26" fill="#0D66AA"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cards-number-2" x="495" y="259" text-anchor="middle" fill="#FFFFFF"
+    font-family="Arial, sans-serif" font-size="22" font-weight="bold"
+    data-pptx-layer="layout" data-pptx-editable="false">02</text>
+  <rect id="cards-card-3" x="839" y="200" width="365" height="420" rx="14"
+    fill="#F7FAFD" stroke="#D9E6F2" stroke-width="1"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <circle id="cards-badge-3" cx="884" cy="250" r="26" fill="#0D66AA"
+    data-pptx-layer="layout" data-pptx-editable="false"/>
+  <text id="cards-number-3" x="884" y="259" text-anchor="middle" fill="#FFFFFF"
+    font-family="Arial, sans-serif" font-size="22" font-weight="bold"
+    data-pptx-layer="layout" data-pptx-editable="false">03</text>
+
+  <g id="cards-title-slot" data-pptx-placeholder="title" data-pptx-bounds="68 52 620 76">
+    <text id="cards-title-carrier" data-pptx-carrier="true" x="68" y="112"
+      fill="url(#cards-title-fill)" font-size="48" font-weight="bold">{{PAGE_TITLE}}</text>
+  </g>
+  <g id="cards-subtitle-slot" data-pptx-placeholder="subtitle" data-pptx-idx="1"
+    data-pptx-bounds="68 136 700 44">
+    <text id="cards-subtitle-carrier" data-pptx-carrier="true" x="68" y="168"
+      fill="#595959" font-size="24">{{SUBTITLE}}</text>
+  </g>
+  <g id="cards-heading-1-slot" data-pptx-placeholder="body" data-pptx-idx="2"
+    data-pptx-bounds="91 296 305 40">
+    <text id="cards-heading-1-carrier" data-pptx-carrier="true" x="91" y="326"
+      fill="#002060" font-size="22" font-weight="bold">{{CARD_1_TITLE}}</text>
+  </g>
+  <g id="cards-body-1-slot" data-pptx-placeholder="body" data-pptx-idx="5"
+    data-pptx-bounds="91 344 305 252">
+    <text id="cards-body-1-carrier" data-pptx-carrier="true" x="91" y="376"
+      fill="#595959" font-size="16">{{CARD_1_BODY}}</text>
+  </g>
+  <g id="cards-heading-2-slot" data-pptx-placeholder="body" data-pptx-idx="3"
+    data-pptx-bounds="480 296 305 40">
+    <text id="cards-heading-2-carrier" data-pptx-carrier="true" x="480" y="326"
+      fill="#002060" font-size="22" font-weight="bold">{{CARD_2_TITLE}}</text>
+  </g>
+  <g id="cards-body-2-slot" data-pptx-placeholder="body" data-pptx-idx="6"
+    data-pptx-bounds="480 344 305 252">
+    <text id="cards-body-2-carrier" data-pptx-carrier="true" x="480" y="376"
+      fill="#595959" font-size="16">{{CARD_2_BODY}}</text>
+  </g>
+  <g id="cards-heading-3-slot" data-pptx-placeholder="body" data-pptx-idx="4"
+    data-pptx-bounds="869 296 305 40">
+    <text id="cards-heading-3-carrier" data-pptx-carrier="true" x="869" y="326"
+      fill="#002060" font-size="22" font-weight="bold">{{CARD_3_TITLE}}</text>
+  </g>
+  <g id="cards-body-3-slot" data-pptx-placeholder="body" data-pptx-idx="7"
+    data-pptx-bounds="869 344 305 252">
+    <text id="cards-body-3-carrier" data-pptx-carrier="true" x="869" y="376"
+      fill="#595959" font-size="16">{{CARD_3_BODY}}</text>
+  </g>
+  <g id="cards-page-number-slot" data-pptx-placeholder="slide-number" data-pptx-idx="8"
+    data-pptx-bounds="1143 664 80 28">
+    <text id="cards-page-number-carrier" data-pptx-carrier="true" x="1223" y="686"
+      text-anchor="end" fill="#595959" font-family="Arial, sans-serif"
+      font-size="14">{{PAGE_NUM}}</text>
+  </g>
+</svg>
