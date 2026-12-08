@@ -45,7 +45,8 @@ python3 scripts/confirm_ui/server.py <project_path> --shutdown    # Step 4 clean
 - Without `--port`, binds the first free port from `127.0.0.1:5050`; the launch log prints the actual URL. `--port N` is exact and fails when unavailable. Auto-open is suppressed by `--no-browser`.
 - In `--daemon` mode the launcher starts the child with browser opening suppressed, then accepts readiness only when `GET /api/health` identifies this confirm service, project, and child process. It opens the printed `http://127.0.0.1:<port>` URL only after that check.
 - Confirm UI and live preview use different defaults (`5050` / `6060`) and separate project-local locks (`.confirm_ui.lock` / `live_preview/lock.json`). Step 4 shuts down the confirm service before ending; concurrent projects may use different ports.
-- `--daemon` starts the Flask process in the background and returns after the health check. Every Default UI run launches directly into combined Stage 1 and keeps the same process live through final Stage 2. The wait budget defaults to **590 s** (`--wait-timeout`); on timeout the detached server remains live, and the caller re-checks both Stage-1 receipts before chat fallback.
+- `--daemon` starts the Flask process in the background and returns after the health check. Every Default UI run launches directly into combined Stage 1 and keeps the same process live through final Stage 2. The wait budget defaults to **590 s** (`--wait-timeout`); timeout stops only the waiter (it does not shut the server down), and the caller re-checks both Stage-1 receipts before chat fallback.
+- **Foreground mode (managed hosts / Windows Job sandboxes)**: omitting `--daemon` runs Flask in the foreground with the same port, lock, and `--no-browser` / `--timeout` behavior. On Windows hosts that forbid Job breakaway and tear down per-command Jobs when a command exits, `--daemon` logs a breakaway warning and the child cannot outlive the launcher; start the foreground command as a host-managed background task instead, verify `GET /api/health` from a separate call, and continue using `--wait-only` and `--shutdown` as usual.
 - `--wait-only` attaches to the page opened by `--daemon` and blocks until the requested receipt. If it is already persisted, the command returns before recovery, so a fast submit between launch, chat handoff, and wait is not lost. Otherwise, if the recorded server died, it restarts on the recorded/default port. Use `stage1` for the combined communication/template submission and the default/final wait for Stage 2.
 - Stage 2 checks the selected roots and the installer's receipt directly. There is no manual completion command or handoff sidecar.
 - `--shutdown` stops a confirm server left running for this project and exits — **idempotent** (a no-op when nothing is running). Tries a graceful `/api/shutdown`, falls back to killing the recorded pid, then clears the lock. Generate Step 4 runs this on every path so the selected port is released before live preview starts.
@@ -103,11 +104,10 @@ separate artifact from the Strategist contract. Its files live under
   `design_spec.md`.
 - The array supplies exact-root candidates. The user may select multiple roots
   when their kind sets do not overlap; each root is selected atomically.
-- Do not write library entries into this block. The server reads only
-  `templates/brands/brands_index.json`,
-  `templates/styles/styles_index.json`,
-  `templates/layouts/layouts_index.json`, and
-  `templates/decks/decks_index.json`, derives each direct-child workspace root,
+- Do not write library entries into this block. The server reads the four
+  `templates/{brands,styles,layouts,decks}/*_index.json` files and any existing
+  `templates/local/{brands,styles,layouts,decks}/*_index.json`, merges each kind's
+  built-in and local candidates, derives each direct-child workspace root,
   and validates that it exists with `templates/design_spec.md`. It never scans
   kind directories.
 
@@ -133,7 +133,11 @@ Stage-1 `GET /api/recommendations` embeds this browser catalog as top-level
 ```
 
 A library candidate has `key`, `source: "library"`, `kind`, `id`, `label`,
-`summary`, and canonical absolute `workspace_root`. An unregistered explicit
+`summary`, and canonical absolute `workspace_root`. Built-in keys use
+`library:<kind>:<id>`; local keys use `library:local:<kind>:<id>`. If both layers
+contain the same ID, both remain selectable with `built-in` / `local` labels.
+IDs share `register_template.py`'s Unicode-aware validation, including Chinese
+names; invalid index entries stop catalog loading. An unregistered explicit
 candidate has `key`, `source: "explicit"`, parsed `kind`, `label`, and
 canonical absolute `workspace_root`. If a supplied root exactly equals a registered canonical
 root, the server reuses the library candidate/key instead of duplicating it as
@@ -217,7 +221,8 @@ precedence. The browser cannot submit arbitrary paths
 because the server resolves posted keys against the catalog it just built.
 `root_snapshots` freezes each selected root's source label, kinds, spec identities,
 and SHA-256 hashes for all files under `templates/`, `images/`, and `icons/`.
-`options_sha256` binds the receipt to the entire Stage-1 recommendation, four index files, and
+`options_sha256` binds the receipt to the entire Stage-1 recommendation, built-in
+indexes, non-empty local indexes, and
 resolved candidates. `selection_sha256` binds the mode, canonical sorted
 selections, and snapshots to that option hash. Every receipt read checks source
 bytes and rebuilds the catalog using the frozen selected-root kinds, while
@@ -312,8 +317,10 @@ binding. Completed results stay closed until a new round starts.
 | `recommendations.stage1.json` (embedded `template_options`) | `"stage1"` | communication contract — content language; audience; open `communication_intent`; audience outcome; core message / primary delivery context + optional secondary use / artifact afterlife / `content_divergence` (all prose fields may be blank); canvas; free-design/template mode and conditional candidate selectors | **Confirm contract & template choice** | writes Stage-1 `result.json` plus `template_selection.json` in one submission; the page stays open and polls while the agent installs and the server verifies the selected roots |
 | `recommendations.stage2.json` | `"stage2"` | complete deck solution and production — conditional natural-language template application, reading mode, mode, page count, visual direction, color, icons, typography, image usage/rendering, conditional AI acquisition path, proactive notes/custom-animation/narration-audio toggles, generation mode, Design Spec review toggle, and Design Spec depth | **Confirm final plan** | writes `result.json` `{ stage: "final", status: "confirmed", <all fields> }`, then shuts the page down |
 
-In the UI branch, the AI authors Stage 1 without reading template candidates,
-then launches the combined page. In chat/delegated confirmation it authors the
+In the UI branch, the AI authors Stage 1 without reading candidate indexes or
+workspaces — template facts already in context inform only the canvas and page
+range ([`generate-pptx.md`](../../workflows/generate-pptx.md) Step 4) — then
+launches the combined page. In chat/delegated confirmation it authors the
 same communication recommendation before listing template candidates. After
 the one Stage-1 confirmation, the AI installs any selection, completes the
 handoff/equivalent state, then inspects only the project-local template and
@@ -428,30 +435,30 @@ persist it in a new receipt.
     "candidates": [
       {
         "id": "executive-clarity",
-        "name_zh": "稳妥专业",
-        "note_zh": "以瑞士极简为主，融合柔和圆角与编辑出版风格。",
+        "name": "稳妥专业",
+        "note": "以瑞士极简为主，融合柔和圆角与编辑出版风格。",
         "mode": "custom",
-        "mode_behavior_zh": "以 pyramid 作为唯一目录基底，为当前风险决策材料定制两次结论闸门；标题保持判断句，每章先给判断，再用证据展开并以可执行结论收束。",
+        "mode_behavior": "以 pyramid 作为唯一目录基底，为当前风险决策材料定制两次结论闸门；标题保持判断句，每章先给判断，再用证据展开并以可执行结论收束。",
         "visual_style": "custom",
-        "visual_style_behavior_zh": "由 swiss-minimal 负责精确栅格和大留白，soft-rounded 负责少量关键容器的轮廓与轻微抬升，editorial 负责细规则、边注与证据层级；标题锐利，正文中性，装饰只标记推理关系。",
+        "visual_style_behavior": "由 swiss-minimal 负责精确栅格和大留白，soft-rounded 负责少量关键容器的轮廓与轻微抬升，editorial 负责细规则、边注与证据层级；标题锐利，正文中性，装饰只标记推理关系。",
         "icons": "tabler-outline",
-        "color": { "name_zh": "冷静专业", "palette": {
+        "color": { "name": "冷静专业", "palette": {
           "background": "#FFFFFF", "secondary_bg": "#F4F6F8",
           "primary": "#1A3A6B", "accent": "#E8A317",
           "secondary_accent": "#4A7BB5", "body_text": "#1D2430"
         } },
         "typography": {
-          "name_zh": "微软雅黑 + Arial",
+          "name": "微软雅黑 + Arial",
           "heading": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
           "body": { "primary": "Microsoft YaHei", "english": "Arial", "css": "sans-serif" },
           "body_size": 24
         },
         "image_strategy": {
-          "name_zh": "编辑式证据图",
+          "name": "编辑式证据图",
           "rendering": "custom",
-          "visual_zh": "简化矢量主体配合编辑式注释与局部材质对比",
-          "mood_zh": "审慎、可信，像调查报道中的证据插图",
-          "behavior_zh": "由 vector-illustration 负责清晰轮廓，minimalist-swiss 负责留白构图，screen-print 负责克制的半调纹理，warm-scene 负责暖光与可信氛围；四者服从同一平面主体和当前演示文稿颜色角色，避免写实景深与装饰性渐变。"
+          "visual": "简化矢量主体配合编辑式注释与局部材质对比",
+          "mood": "审慎、可信，像调查报道中的证据插图",
+          "behavior": "由 vector-illustration 负责清晰轮廓，minimalist-swiss 负责留白构图，screen-print 负责克制的半调纹理，warm-scene 负责暖光与可信氛围；四者服从同一平面主体和当前演示文稿颜色角色，避免写实景深与装饰性渐变。"
         }
       }
     ]
@@ -482,7 +489,7 @@ Template-mode-only Stage-2 fragment:
 - `image_notes` is the initial strategy note shown under the image source chips. Use it for page-role guidance and constraints: which source applies where, what to avoid, which user assets are authoritative, how realistic / abstract the imagery should be, and what can remain as placeholders. It is intent guidance, not a separate finite option.
 - Final Stage 2 shows and submits `recommend.image_ai_path` as one of `auto` / `api` / `host-native` / `manual` only while its current `image_usage` includes `ai`; changing sources refreshes that production control on the same page.
 - **Color candidates carry the user-facing core `palette`**: `background`, `secondary_bg`, `primary`, `accent`, `secondary_accent`, and `body_text`. The page renders every role as a labelled swatch with its HEX value visible, and offers per-role override inputs for precise single-role edits, plus a **Custom color card with a free-text box** — the user can describe the palette in words or paste HEX values instead of filling each role; this writes `color: { "name": "custom", "custom": "<text>" }` to `result.json` for the AI to interpret. Legacy `text` is accepted as an alias for `body_text`, but new files should write `body_text`. Strategist derives secondary text, borders, state colors, and visual-style neutral tiers while writing `design_spec.md`, then projects the machine values to `spec_lock.md`; those are not user-facing confirmation choices.
-- **Candidate display text is written once, in the confirmed UI language**: use the plain keys (`name`, `note`, `mode_behavior`, `visual_style_behavior`, `visual`, `mood`, `behavior`). The server accepts the plain key or any one of the `_zh` / `_zh_tw` / `_en` / `_ja` suffixed variants, and the page falls back across them, so authoring the same text in several languages only adds output.
+- **Candidate display text is written once, in the confirmed UI language**: use the plain keys (`name`, `note`, `mode_behavior`, `visual_style_behavior`, `visual`, `mood`, `behavior`). The server accepts the plain key or, as legacy fallbacks, any one of the `_zh` / `_zh_tw` / `_en` / `_ja` suffixed variants, and the page falls back across them, so authoring the same text in several languages only adds output.
 - **Typography candidates** use concrete heading/body `primary`; non-English decks also use `english`, while English-primary decks omit it. `cjk` / `latin` remain legacy aliases. Localized `name` labels the pair and `css` only previews. Bundles differ overall; font pairs may repeat without blocking. Fixed pairs require `fixed: true`. Catalog `fonts` supplies language-filtered dropdowns plus Other without limiting recommendations; edits mark Custom and refresh the preview. Include topic samples. [`canvas-formats.md`](../../references/canvas-formats.md) § "Typography Scale Start" is the single owner of initial body anchors and sanity bands; the browser mirrors that rule, and submitted values remain px.
 - **Per-role size override** (parallel to color's per-role HEX override): besides `body_size`, the page exposes editable inputs for `title` / `subtitle` / `annotation`. The browser applies one documented deterministic dependency chain: PPT uses `reading mode → body baseline`, non-PPT uses `canvas → body baseline`, then every canvas uses `body baseline → unpinned role sizes` (role ramp: `body ×` the §g ratios). Changing reading mode updates a PPT body and all unpinned roles locally; changing body updates unpinned roles locally. Editing body or a role pins that value, so later reading-mode changes do not overwrite it. A font-only selection preserves current sizes; applying a different complete direction, or using the active card's explicit restore action, restores that direction's typography baseline and derived unpinned sizes. This is a browser-only state update: it performs no fetch and asks the backend to author no new recommendations. Each role input is labelled as px and shows an approximate pt equivalent (`1px = 0.75pt`) for orientation. The final values are written to `result.json` as `typography.sizes: { "title", "subtitle", "annotation" }` in **px** — every canvas, no pt and no `sizes_pt` provenance. These confirmed values are Strategist input anchors: the completed page plan may add recurring roles, and downstream execution owns bounded per-occurrence treatment. Candidate `sizes` remain accepted for compatibility; fresh Stage 2 preserves a candidate `body_size` as its baseline and derives only missing or unpinned role sizes from the same local ramp before first render.
 - **`delivery_purpose` compatibility key / Reading mode** (enumerable, PPT only) decides where meaning is carried, not merely how large type is: `text` makes pages self-contained with complete sentences, short prose, captions, tables, and necessary detail; `balanced` shares explanation between page and presenter; `presentation` uses one idea, concise claims, and visual evidence while speech / notes carry the detail. It therefore governs page grammar, granularity, density / rhythm, and note burden. Reading-mode cards intentionally show **no px value**; the typography section owns the separately visible body / role sizes and applies any local default. It is surfaced in Stage 2 beside the visual system, separate from communication intent. `recommend.delivery_purpose` pre-selects one; `result.json` retains the key, while `spec_lock.md` uses canonical `consumption_mode`. Non-PPT canvases omit it.

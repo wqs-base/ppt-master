@@ -22,7 +22,7 @@ These boundaries are defined by the [image-generation contract](../skills/ppt-ma
 
 ## Q: What is the difference between cropping an image and generating one at a requested aspect ratio?
 
-They change different things. `crop=adaptive` permits but never requires cropping. Executor may use `meet` to show the complete source or a focal-safe `slice` to fill the chosen container; both reuse source pixels. An AI job's `aspect_ratio` requests a newly generated canvas. A reference edit transforms one supplied image through the separate single-image path; it is not a manifest batch operation. See the [image resource-list rules](../skills/ppt-master/references/strategist-image.md), [Executor crop policy](../skills/ppt-master/references/executor-image.md), [SVG image placement contract](../skills/ppt-master/references/svg-image-embedding.md), and [image manifest schema](../skills/ppt-master/references/image-generator.md).
+They change different things. `crop=adaptive` permits but never requires cropping. Executor may use `meet` to show the complete source or a focal-safe `slice` to fill the chosen container; both reuse source pixels. An AI job's `aspect_ratio` requests a newly generated canvas of any `W:H`; the backend outputs the nearest size its model allows, and placement crops to the requested shape. A reference edit transforms one supplied image through the separate single-image path; it is not a manifest batch operation. See the [image resource-list rules](../skills/ppt-master/references/strategist-image.md), [Executor crop policy](../skills/ppt-master/references/executor-image.md), [SVG image placement contract](../skills/ppt-master/references/svg-image-embedding.md), and [image manifest schema](../skills/ppt-master/references/image-generator.md).
 
 ## Q: Can I generate a deck with just a topic, no source materials?
 
@@ -59,7 +59,7 @@ It depends on how you installed PPT Master:
 | Install method | Update method |
 |---|---|
 | Git clone | Run `python3 skills/ppt-master/scripts/update_repo.py` inside the `ppt-master` folder |
-| Download ZIP | Download the latest ZIP, unzip it into a new folder, copy your old `.env` and `projects/` folder into the new folder, then run `pip install -r requirements.txt` |
+| Download ZIP | Download the latest ZIP, unzip it into a new folder, copy your old `.env`, `projects/`, and `skills/ppt-master/templates/local/` (if present) into the same locations, then run `pip install -r requirements.txt` |
 | Skill marketplace | Reinstall or update through the matching marketplace / skills tool |
 
 For long-term use, Git clone is recommended. ZIP is fine for a quick trial, but it has no Git history and cannot run `git pull`.
@@ -72,12 +72,12 @@ python3 skills/ppt-master/scripts/update_repo.py
 
 If the folder is not a Git clone, the script will tell you how to migrate a ZIP install.
 
-## Q: The repo is over 1 GB and my skills tool fails to download it — can I get just the skill?
+## Q: The full repo is much larger than the skill itself — can I get just the skill?
 
-Yes. The full repository is large (Git history plus bundled example decks and their assets), and that size is baked into the history — it can't be trimmed without breaking the many existing forks. If you only want the skill and not the full repo, use a lightweight path instead:
+Yes. A full clone includes Git history and repository documentation assets alongside the skill itself. If you only want the skill and not the full repo, use a lightweight path instead:
 
-- **Marketplace CLI**: `npx skills add hugohe3/ppt-master` or Claude Code's `/plugin install` fetch the skill files only (see the Set Up section of the README).
-- **Manual download**: grab `ppt-master-skill-*.zip` from the [Releases](https://github.com/hugohe3/ppt-master/releases) page — the skill files only (~56 MB), no full-repo clone.
+- **Marketplace CLI**: `npx skills add hugohe3/ppt-master` or Claude Code's `/plugin install` fetch the skill files only (see the [Set Up section of the README](../README.md#3-set-up)).
+- **Manual download**: grab `ppt-master-skill-*.zip` from the [Releases](https://github.com/hugohe3/ppt-master/releases) page — the skill files only (~23 MB), no full-repo clone. After extracting with your OS archive tool, copy the inner `ppt-master/skills/ppt-master/` directory (which directly contains `SKILL.md`), not the outer `ppt-master/` folder, into your agent's `skills/` directory.
 
 For either skill-only path, locate the installed skill directory that contains `SKILL.md` and `requirements.txt`, then run `python3 -m pip install -r "<installed-skill-dir>/requirements.txt"` so the post-processing scripts work.
 
@@ -85,9 +85,18 @@ Neither path carries a `.git` directory, so `git describe` cannot report the ver
 
 For users in mainland China who cannot reach GitHub reliably, the complete repository is also mirrored on [AtomGit](https://atomgit.com/hugohe3/ppt-master); clone it or download its ZIP there.
 
+## Q: Why wasn't PPT Master discovered (or why is `workflows/routing.md` missing) after I placed it in my agent's `skills/` directory?
+
+Two common manual-install mistakes cause this:
+
+- **The full repository or outer ZIP folder was placed in `skills/`**: the repository root is a workspace checkout (`AGENTS.md` / `CLAUDE.md`, `docs/`, `projects/`), and the self-contained skill lives inside `skills/ppt-master/`. Loaders expecting `<skill-dir>/SKILL.md` directly will skip it, while `.git/` and non-skill workspace files are pulled into `skills/` (and `git sparse-checkout` inside `skills/` still keeps `.git/` and the nested path).
+- **Incomplete copy**: asking an agent to copy files piecemeal can drop whole subdirectories such as `workflows/`.
+
+Remove or move aside the broken `<agent-skills-dir>/ppt-master/` folder, then reinstall using a clean single-directory layout (extracting `ppt-master/skills/ppt-master/` from `ppt-master-skill-*.zip` with OS tools, or linking only `<repo-root>/skills/ppt-master` from an external clone). Verify that `<agent-skills-dir>/ppt-master/SKILL.md` and `<agent-skills-dir>/ppt-master/workflows/routing.md` both exist directly inside the folder with no `.git` directory, then install dependencies from `<agent-skills-dir>/ppt-master/requirements.txt`. Step-by-step instructions → [Getting Started: Manual single-directory skill install](./getting-started.md#manual-single-directory-skill-install).
+
 ## Q: I installed from a skill marketplace. What prerequisites and working directory do I need?
 
-All installation paths require Python 3.10+ and an installed, authenticated agent host that can read and write files and run shell commands. The `npx skills add hugohe3/ppt-master` path additionally requires a working `npx` command, normally supplied with Node.js/npm; the repository does not declare a Node/npm minimum version. A host's own `/plugin install` command does not use that `npx` path.
+All installation paths require Python 3.10–3.14 and an installed, authenticated agent host that can read and write files and run shell commands. The `npx skills add hugohe3/ppt-master` path additionally requires a working `npx` command, normally supplied with Node.js/npm; the repository does not declare a Node/npm minimum version. A host's own `/plugin install` command does not use that `npx` path.
 
 The installed skill directory and your working folder are different roles. Install Python dependencies from the directory that contains the installed skill's `SKILL.md` and `requirements.txt`, but start the agent in a separate persistent, writable working folder of your choice. The agent creates that folder's `projects/` directory as needed; you do not need to run it from the host-managed skill cache. See [Getting Started: Set up the installation and working folders](./getting-started.md#set-up-the-installation-and-working-folders) and the skill's [execution entry point](../skills/ppt-master/SKILL.md).
 
@@ -100,6 +109,30 @@ python3 -c "import pptx; import fitz; print('All core dependencies OK')"
 ```
 
 Then ask the agent for a three-slide "Hello World" deck in Quick mode, with no source file. The import command checks the core Python packages; the Quick run checks project initialization, SVG authoring, validation, and export together. Success means a PPTX appears in the active project's `exports/` directory and the file opens in a presentation application. See the [Windows installation smoke test](./windows-installation.md) and the [Quick profile](../skills/ppt-master/workflows/profiles/quick-generate.md).
+
+## Q: Can I install the dependencies in a Python virtual environment?
+
+Yes. PPT Master declares its dependencies in `requirements.txt` and does not manage a built-in virtual environment, so you can install into your default Python if you don't need isolation, or use a standard `venv` whenever it fits better — especially when:
+
+- **macOS (Homebrew) or Linux (Debian/Ubuntu) blocks global `pip install`** with `error: externally-managed-environment` (PEP 668);
+- **Windows 11 on ARM** already has a native ARM64 Python installed and you want a dedicated standard x64 Python 3.10–3.14 environment for PPT Master (see [Windows Installation Guide](./windows-installation.md#pip-install-fails-building-a-package-from-source));
+- **You want project isolation** without modifying your system Python.
+
+Create the environment and install with its own `python` (replace `requirements.txt` with `"<installed-skill-dir>/requirements.txt"` for skill-only installs):
+
+```bash
+# macOS / Linux
+python3 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+```
+
+```powershell
+# Windows (PowerShell)
+python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+```
+
+You do **not** need to activate the virtual environment before launching your agent (including desktop apps). Agents invoke scripts via shell commands, so simply point the agent to the full path of the venv interpreter — `<venv>/bin/python` on macOS/Linux or `<venv>\Scripts\python.exe` on Windows — either at the start of a chat or in your working folder's `CLAUDE.md` / `AGENTS.md` (for example: "Run all PPT Master scripts with `/path/to/.venv/bin/python`"). If you update a Git clone with `update_repo.py`, run `update_repo.py` with that same interpreter so dependency syncs stay inside the virtual environment.
 
 ## Q: Do I need to create `projects/<name>` manually, and which `exports/` contains my deck?
 
@@ -131,9 +164,9 @@ Be clear on what this buys you: **web search only finds *a* relevant, downloadab
 
 ## Q: Can I turn AI-generated slide mockups or screenshots into editable PowerPoint slides?
 
-Yes. Provide one or more images and ask to reconstruct the represented pages as an editable PPTX; PPT Master routes that request to the **Image to PPTX** ([`image-to-pptx`](../skills/ppt-master/workflows/profiles/image-to-pptx.md)) profile. It currently requires Codex. Other agent hosts have not been adapted for this profile, so their behavior is not supported or promised. Image to PPTX always activates Quick; you do not need to ask for Quick separately. It first normalizes every input into one ordered page-frame roster, so slide count follows represented pages rather than file count.
+Yes. Provide one or more images and ask to reconstruct the represented pages as an editable PPTX; PPT Master routes that request to the **Image to PPTX** ([`image-to-pptx`](../skills/ppt-master/workflows/profiles/image-to-pptx.md)) profile. It needs an agent host that can view images; any layer that has to be generated uses the host's own reference-image editing or PPT Master's `image_gen.py --reference-image` with an OpenAI or Gemini backend — whichever is available; with both, OpenAI removes text and Gemini extracts layers. Image to PPTX always activates Quick; you do not need to ask for Quick separately. It first normalizes every input into one ordered page-frame roster, so slide count follows represented pages rather than file count.
 
-Ordinary visible text is rebuilt as native editable text. Logos, icons, badges, and decorative graphics use the source directly when it is adequate; when it is too low-resolution, Codex may reconstruct them from the reference, but identity, silhouette, proportions, colors, and wordmarks must remain fixed, and a merely similar substitute is forbidden. Charts, tables, and data graphics are never reconstructed generatively: they must be native objects with verifiable values, exact source assets, or marked `manual_required`. Photo and illustration scenes are rebuilt into at least a clean base plus subject or foreground layers. Multiple non-overlapping objects with padded bounding boxes may share one generated plate and then become independent PowerPoint picture objects through grid slicing or SVG bounding-box crops. AI may reconstruct pixels hidden by the separated layers, but it must not redesign the visible composition. A whole-slide screenshot skin with token editable overlays does not count as reconstruction.
+Every visible string is rebuilt as native editable text — read with OCR when the optional `rapidocr` package is installed — over a text-removed background. Photos, characters, and other objects that should move on their own become separate picture layers, each checked against the page for alignment; logos, icons, badges, and decorative graphics use the source directly when it is adequate; when it is too low-resolution, the reference-image path may reconstruct them from the reference, but identity, silhouette, proportions, colors, and wordmarks must remain fixed, and a merely similar substitute is forbidden. Charts, tables, and data graphics are never reconstructed generatively: they must be native objects with verifiable values, exact source assets, or marked `manual_required`. Photo and illustration scenes are rebuilt into at least a clean base plus subject or foreground layers. Multiple non-overlapping objects with padded bounding boxes may share one generated plate and then become independent PowerPoint picture objects through grid slicing or SVG bounding-box crops. AI may reconstruct pixels hidden by the separated layers, but it must not redesign the visible composition. A whole-slide screenshot skin with token editable overlays does not count as reconstruction.
 
 ## Q: Can I edit the generated presentations?
 
@@ -190,17 +223,17 @@ Any mode pairs with any visual style.
 
 PPT Master has no documented `wireframe` runtime mode and no documented visual-equivalence guarantee between releases, so appearance alone does not identify a version regression. First record whether the run used Default or Quick, plus the actual mode, visual style, image-usage choice, base-icon choice, Custom Animations setting, and prepared-resource state. Quick keeps these decisions in the active agent context rather than writing `design_spec.md` or `spec_lock.md`.
 
-Next compare the same page in the active project's `svg_output/` with the exported PPTX. If the SVG is already sparse, inspect the planning, resource, and SVG-authoring layers. If the SVG contains the intended objects but the PPTX loses or changes them, inspect the conversion or rendering layer. This boundary follows [Materials → Plan → Realization](./technical-design.md), the [Default Generate workflow](../skills/ppt-master/workflows/generate-pptx.md), and the [Quick profile](../skills/ppt-master/workflows/profiles/quick-generate.md).
+Next compare the same page in the active project's `svg_output/` with the exported PPTX. If the SVG is already sparse, inspect the planning, resource, and SVG-authoring layers. If the SVG contains the intended objects but the PPTX loses or changes them, inspect the conversion or rendering layer. This boundary follows [Materials → Plan → Realization](./technical-design.md#materials--plan--realization-the-kitchen-contract), the [Default Generate workflow](../skills/ppt-master/workflows/generate-pptx.md), and the [Quick profile](../skills/ppt-master/workflows/profiles/quick-generate.md).
 
 ## Q: How is PPT Master priced, and does template reuse reduce token usage?
 
 You pay according to your AI usage; PPT Master adds no subscription fee.
 
-The repository documents template reuse as reuse of identity, method, structure, or a recurring application contract. It contains no measured or guaranteed relationship between template reuse and token usage. See the [product positioning](../README.md#product-positioning) and [template boundaries](./templates-guide.md).
+The repository documents template reuse as reuse of identity, method, structure, or a recurring application contract. It contains no measured or guaranteed relationship between template reuse and token usage. See the [product positioning](../README.md#product-positioning) and [template boundaries](./templates-guide.md#3-template-boundaries).
 
 ## Q: Are the charts in the generated PPTX editable?
 
-By default, charts are rendered as **custom-designed SVG graphics** converted to native PowerPoint shapes — fully editable as shapes (move, recolor, retype, restyle). This is a deliberate default over Excel-driven chart objects: PowerPoint's default charts look generic and dated, and lock decks into rigid templates. SVG charts give you publication-quality visuals you can fine-tune directly in PowerPoint, and they render pixel-consistently across PowerPoint / Keynote / LibreOffice / WPS.
+By default, charts are rendered as **custom-designed SVG graphics** converted to native PowerPoint shapes — fully editable as shapes (move, recolor, retype, restyle). This is a deliberate default over Excel-driven chart objects: PowerPoint's default charts look generic and dated, and lock decks into rigid templates. SVG charts give you publication-quality visuals you can fine-tune directly in PowerPoint. Microsoft PowerPoint is the validation target; other apps may render them differently.
 
 If your workflow specifically requires Excel-driven data editing or PowerPoint's chart/table-specific controls, export with `--native-charts-and-tables`: supported data charts and pure text-grid tables then ship as **PowerPoint-native Chart / Table objects backed by data** (saved as `<active-project>/exports/<name>_<timestamp>_native_charts_tables.pptx`, keeping the deck's own colors instead of PowerPoint's default theme). The default SVG fallback also becomes editable DrawingML shapes, but it has no chart data workbook or table/chart object model. Native objects may look slightly different across PowerPoint / Keynote / LibreOffice / WPS, so the shape-based route remains the visual-stability default.
 
@@ -212,8 +245,8 @@ assets. A block uses a formula group; inline math uses a leaf
 `<tspan data-pptx-inline-formula="...">preview</tspan>` among ordinary text
 runs. Matrices, multiline derivations, and other high-structure expressions
 remain blocks. Raw LaTeX does not render in SVG, so each marker carries an
-ordinary visible preview that native export replaces without adding an image
-fallback.
+ordinary visible preview; native export keeps it as a native-shape fallback
+for clients without Office Math, never an image.
 
 Forward compilation covers every explicitly named input in Microsoft's
 documented Microsoft 365 2606 / Mac 16.110 LaTeX profile and 2605 / 16.109
@@ -231,8 +264,8 @@ executable source profile is pinned to the Microsoft documentation versions
 above. Repository verification covers compiler behavior, OMML structure, and
 PPTX packaging rather than complete Microsoft 365 UI rendering/editability
 certification. Formula display and editability in Keynote, WPS, LibreOffice,
-and other non-PowerPoint clients are not supported; PPT Master does not add an
-image fallback for them.
+and other non-PowerPoint clients are not supported; those clients show the
+SVG preview fallback as ordinary shapes and text, not editable math.
 
 ## Q: Can generated slides contain clickable links?
 
@@ -277,11 +310,9 @@ For common commands, Start-mode guidance, and object-level customization, see [A
 
 ## Q: Which AI model works best?
 
-**Claude** (Opus / Sonnet) is the recommended and most tested model. SVG layout requires precise absolute-coordinate calculations (font size x character count x container width), and Claude handles this significantly better than alternatives.
+**[Kimi K3.1](https://www.kimi.com/code/?aff=ppt-master)** and **Gemini** (with a ~1M-token context window) are the recommended models for driving the workflow. SVG layout requires exact absolute-coordinate calculations (font size × character count × container width) while holding prior pages in context so the whole deck stays visually consistent.
 
-**GPT series** older versions tended to produce more layout issues — text overflowing containers, misaligned elements, coordinate miscalculations. Newer versions (e.g. GPT-5.5) have improved noticeably and are usable in practice; if issues appear, tell the AI which page to fix.
-
-Other models (Gemini, GLM, MiniMax, etc.) vary in quality. In general, models with stronger frontend/visual capabilities produce better results.
+Other frontier models — including **GPT** and **Claude** — can also drive the pipeline. Earlier or smaller models are more likely to produce overflowing text, misaligned elements, or coordinate drift; if issues appear on a slide, tell the AI which page to fix or switch to a stronger model.
 
 ## Q: Someone said PPT Master is "just a toy" — is that fair?
 
@@ -289,12 +320,12 @@ No. PPT Master is a presentation workflow, not a model or a complete agent. It s
 
 **The full-power combination:**
 
-- **Claude with a large context window** (ideally ~1M tokens): a large context window lets the Executor see every previously generated page in the same session, maintaining visual consistency across the entire deck without splitting runs. Smaller windows force split-mode execution, which introduces visible style drift between phases.
-- **AI image generation with `gpt-image-2`** (or similar): placeholder-grade stock images are the single biggest reason decks look generic. Replacing them with on-brand AI-generated illustrations changes the perceived quality immediately.
+- **Kimi K3.1 (or Gemini) with a large context window** (ideally ~1M tokens): a large context window lets the Executor see every previously generated page in the same session, maintaining visual consistency across the entire deck without splitting runs. Smaller windows force split-mode execution, which introduces visible style drift between phases.
+- **AI image generation with `gpt-image-2.6-sunburst` or `gemini-nano-banana-2.1`**: placeholder-grade stock images are the single biggest reason decks look generic. Replacing them with on-brand AI-generated illustrations changes the perceived quality immediately.
 
-If the results you've seen look mediocre, check your setup before concluding anything about the tool: What model? What context size? Was image generation enabled? PPT Master + Claude Opus at 1M context + `gpt-image-2` images is a genuinely different experience from PPT Master + a small open-source model with no image API configured.
+If the results you've seen look mediocre, check your setup before concluding anything about the tool: What model? What context size? Was image generation enabled? PPT Master + Kimi K3.1 (or Gemini) at 1M context + `gpt-image-2.6-sunburst` / `gemini-nano-banana-2.1` images is a genuinely different experience from PPT Master + a small open-source model with no image API configured.
 
-> **No Claude access?** Project sponsor [PackyCode](https://www.packyapi.ai/register?aff=ppt-master) provides pay-as-you-go access to Claude and other models — no subscription, no overseas card required. Use promo code **`ppt-master`** for 10% off.
+> **Need model access?** For Kimi K3.1, project sponsor [Kimi Code](https://www.kimi.com/code/?aff=ppt-master) offers direct pay-as-you-go access; for multi-provider pay-as-you-go access across Gemini, GPT, Claude, and other mainstream models without a subscription, check sponsors [PackyCode](https://www.packyapi.ai/register?aff=ppt-master), [APIKEY.FAN](https://apikey.fan/register?aff=PPT-MASTER) and [RunAPI](https://runapi.host/register?aff=WMLJ). See the [README](../README.md) for each sponsor's exclusive perks.
 
 One last thing: this is a free, solo-maintained open-source project. If it fits your needs, use it — I'm glad it helps; if it doesn't, pick another tool. Sincere feedback and suggestions are always welcome, because that's how the project gets a little better over time.
 
@@ -458,7 +489,7 @@ Create Template confirms the brief before writing either an indexed `library` wo
 
 ## Q: Does registering a template make every future deck use it automatically?
 
-No. Registration makes a workspace discoverable; it does not select it. In Default Generate, the template must still be confirmed in Stage 1. Supplying exactly one workspace root can preselect it there, but does not bypass confirmation; supplying several roots leaves them as unselected candidates. Quick has no template selector, so an exact root is validated and used directly, while no exact root means free design. A raw `.pptx`, an inner `templates/` directory, a bare template name, or a style phrase is not a workspace selection. See [How template selection works](./templates-guide.md) and the [Quick template boundary](../skills/ppt-master/workflows/profiles/quick-generate.md).
+No. Registration makes a workspace discoverable; it does not select it. In Default Generate, the template must still be confirmed in Stage 1. Supplying exactly one workspace root can preselect it there, but does not bypass confirmation; supplying several roots leaves them as unselected candidates. Quick has no template selector, so an exact root is validated and used directly, while no exact root means free design. A raw `.pptx`, an inner `templates/` directory, a bare template name, or a style phrase is not a workspace selection. See [How selection works](./templates-guide.md#how-selection-works) and the [Quick template boundary](../skills/ppt-master/workflows/profiles/quick-generate.md).
 
 ---
 
@@ -488,7 +519,9 @@ You don't need to supply every detail upfront — the AI agent will ask follow-u
 
 **Step 3 — Wait for the Result**
 
-The AI agent will handle the rest — analyzing your references, writing the kind-specific specification, building structured layout definitions only for Layout/Deck, and validating the workspace. Brand/Style never create a preview PPTX; Layout/Deck generate `exports/<id>_template_preview.pptx` on request and require it for multiple Masters. Both scopes require `templates/`; Brand/Layout/Deck may use package-owned `images/` and `icons/`, while Style contributes only its Design Spec. Library scope writes a bare `templates/design_spec.md` under `skills/ppt-master/templates/<kind>/<id>/` and registers it; project scope writes `templates/design_spec.<kind>.<id>.md` under `projects/<name>/` and skips registration, allowing one contribution of every kind to coexist. Layout owns the active SVG roster when Layout and Deck are both present. Empty optional directories are omitted. Give that workspace root to Step 3; a project root contributes all of its specs atomically, and installation never copies `exports/`. Older flat or semantic-legacy packages are reference inputs only and must be rebuilt through `create-template` before Generate can select them.
+The AI agent will handle the rest — analyzing your references, writing the kind-specific specification, building structured layout definitions only for Layout/Deck, and validating the workspace. Brand/Style never create a preview PPTX; Layout/Deck generate `exports/<id>_template_preview.pptx` on request and require it for multiple Masters. Both scopes require `templates/`; Brand/Layout/Deck may use package-owned `images/` and `icons/`, while Style contributes only its Design Spec. Library scope writes a bare `templates/design_spec.md` under `skills/ppt-master/templates/local/<kind>/<id>/` and registers it in the local index; project scope writes `templates/design_spec.<kind>.<id>.md` under `projects/<name>/` and skips registration, allowing one contribution of every kind to coexist. Layout owns the active SVG roster when Layout and Deck are both present. Empty optional directories are omitted. Give that workspace root to Step 3; a project root contributes all of its specs atomically, and installation never copies `exports/`. Older flat or semantic-legacy packages are reference inputs only and must be rebuilt through `create-template` before Generate can select them.
+
+The personal `templates/local/` library is Git-ignored, so its templates and indexes do not conflict with repository updates. `update_repo.py` also migrates personal templates registered in built-in indexes by older versions into `local/`; conflicting or modified official entries are left unchanged.
 
 > **Tip**: The more specific you are about the style and use case, the better the generated template will match your expectations.
 
